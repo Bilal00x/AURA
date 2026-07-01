@@ -1,0 +1,108 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscribe & Save — AURA Premium Skincare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FAF7F2', 'cream-dark': '#F0EBE3', warm: '#E8E0D4',
+        gold: '#C9A96E', 'gold-light': '#D4B87A', 'gold-dark': '#B8944F',
+        sage: '#8FA68A', rose: '#C4917B', charcoal: '#2C2C2C',
+        'text-primary': '#1A1A1A', 'text-secondary': '#5A5A5A', 'text-light': '#8A8A8A',
+      },
+      fontFamily: { serif: ['Playfair Display', 'Georgia', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
+    }
+  }
+}
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #FAF7F2; color: #1A1A1A; -webkit-font-smoothing: antialiased; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FAF7F2; }
+  ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 3px; }
+  .sub-card { transition: all 0.3s ease; }
+  .sub-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+</style>
+</head>
+<body>
+<nav class="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-md border-b border-warm/30">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex items-center justify-between">
+    <a href="/" class="font-serif text-2xl tracking-wide text-text-primary">AURA</a>
+    <div class="hidden md:flex items-center gap-8 font-sans text-sm text-text-secondary">
+      <a href="/shop" class="hover:text-gold transition-colors">Shop</a>
+      <a href="/quiz" class="hover:text-gold transition-colors">Skin Quiz</a>
+      <a href="/subscription" class="text-gold font-medium">Subscribe</a>
+      <a href="/reviews" class="hover:text-gold transition-colors">Reviews</a>
+    </div>
+  </div>
+</nav>
+
+<section class="pt-32 pb-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16">
+      <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold mb-4">Subscribe & Save</p>
+      <h1 class="font-serif text-4xl md:text-5xl text-text-primary mb-4">Never Run Out of<br><em class="text-gold">Your Essentials</em></h1>
+      <p class="font-sans text-text-secondary max-w-lg mx-auto">Get 15% off every order, free shipping, and the flexibility to skip, pause, or cancel anytime.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-16">
+      <div class="bg-white rounded-3xl p-8 border border-warm/20 text-center sub-card">
+        <svg class="w-12 h-12 text-gold mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <h3 class="font-serif text-lg text-text-primary mb-2">Flexible Schedule</h3>
+        <p class="font-sans text-sm text-text-secondary">Choose delivery every 30, 45, or 60 days. Change or skip anytime.</p>
+      </div>
+      <div class="bg-white rounded-3xl p-8 border border-warm/20 text-center sub-card">
+        <svg class="w-12 h-12 text-gold mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        <h3 class="font-serif text-lg text-text-primary mb-2">Save 15%</h3>
+        <p class="font-sans text-sm text-text-secondary">Every subscription order is discounted automatically. No codes needed.</p>
+      </div>
+      <div class="bg-white rounded-3xl p-8 border border-warm/20 text-center sub-card">
+        <svg class="w-12 h-12 text-gold mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <h3 class="font-serif text-lg text-text-primary mb-2">Cancel Anytime</h3>
+        <p class="font-sans text-sm text-text-secondary">No commitments, no fees. Pause or cancel with one click from your account.</p>
+      </div>
+    </div>
+
+    <h2 class="font-serif text-3xl text-text-primary text-center mb-10">Available for Subscription</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+      <% products.forEach(product => { %>
+      <div class="bg-white rounded-3xl overflow-hidden border border-warm/20 sub-card">
+        <div class="aspect-square overflow-hidden bg-cream">
+          <img src="<%= product.images[0] %>" alt="<%= product.name %>" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <h3 class="font-serif text-xl text-text-primary mb-1"><%= product.name %></h3>
+          <p class="font-sans text-sm text-text-secondary mb-4"><%= product.tagline %></p>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="font-serif text-2xl text-gold">$<%= product.subscriptionPrice %>/mo</span>
+            <span class="font-sans text-sm text-text-light line-through">$<%= product.price %></span>
+            <span class="font-sans text-xs text-sage font-medium">Save 15%</span>
+          </div>
+          <a href="/product/<%= product.id %>" class="block w-full text-center px-6 py-3 bg-charcoal text-cream rounded-full font-sans text-sm font-medium hover:bg-gold transition-all">Subscribe Now</a>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+
+    <div class="mt-16 bg-cream rounded-3xl p-8 border border-warm/30 max-w-3xl mx-auto text-center">
+      <h3 class="font-serif text-2xl text-text-primary mb-4">Have Questions?</h3>
+      <p class="font-sans text-sm text-text-secondary mb-6">Email us at <a href="mailto:hello@auraskincare.com" class="text-gold hover:underline">hello@auraskincare.com</a> and we'll help you find the perfect subscription plan.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="py-12 bg-charcoal text-white/60">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-sans text-xs text-white/30">© 2024 AURA Skincare. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed — AURA Premium Skincare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FAF7F2', 'cream-dark': '#F0EBE3', warm: '#E8E0D4',
+        gold: '#C9A96E', 'gold-light': '#D4B87A', 'gold-dark': '#B8944F',
+        sage: '#8FA68A', rose: '#C4917B', charcoal: '#2C2C2C',
+        'text-primary': '#1A1A1A', 'text-secondary': '#5A5A5A', 'text-light': '#8A8A8A',
+      },
+      fontFamily: { serif: ['Playfair Display', 'Georgia', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
+    }
+  }
+}
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #FAF7F2; color: #1A1A1A; -webkit-font-smoothing: antialiased; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FAF7F2; }
+  ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 3px; }
+</style>
+</head>
+<body>
+<section class="min-h-screen flex items-center justify-center">
+  <div class="max-w-lg mx-auto px-6 text-center">
+    <div class="w-20 h-20 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-6">
+      <svg class="w-10 h-10 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h1 class="font-serif text-4xl md:text-5xl text-text-primary mb-4">Order Confirmed!</h1>
+    <p class="font-sans text-text-secondary mb-2">Thank you for your purchase.</p>
+    <p class="font-sans text-sm text-text-light mb-8" id="orderIdDisplay"></p>
+
+    <div class="bg-white rounded-3xl p-8 border border-warm/20 mb-8">
+      <p class="font-sans text-sm text-text-secondary leading-relaxed">
+        You'll receive an email confirmation shortly with your order details and tracking information.
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      <a href="/shop" class="block px-8 py-4 bg-charcoal text-cream rounded-full font-sans text-sm font-medium hover:bg-gold transition-all">Continue Shopping</a>
+      <a href="/" class="block font-sans text-sm text-text-light hover:text-gold transition-colors">Back to Home</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const orderId = params.get('orderId');
+const email = params.get('email');
+if (orderId) document.getElementById('orderIdDisplay').innerHTML = `Order <span class="font-medium text-text-primary">#${orderId}</span> · Confirmation sent to <span class="font-medium text-text-primary">${email || 'your email'}</span>`;
+</script>
+</body>
+</html>

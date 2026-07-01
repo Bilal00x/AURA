@@ -1,0 +1,113 @@
+[
+  {
+    "skinType": "normal",
+    "concerns": [
+      "aging",
+      "brightening"
+    ],
+    "recommended": [
+      {
+        "id": "radiance-serum",
+        "name": "Radiance Serum",
+        "tagline": "Brighten. Restore. Glow.",
+        "price": 89,
+        "compareAt": 110,
+        "description": "Our 15% L-ascorbic acid complex is stabilized at pH 3.2 for maximum penetration. Brightens uneven tone, fades dark spots, and boosts collagen production — all within 14 days of consistent use.",
+        "ingredients": "L-Ascorbic Acid (15%), Hyaluronic Acid (Tri-Molecular), Vitamin E, Ferulic Acid, Aloe Vera, Propanediol",
+        "howToUse": "Apply 2-3 drops to clean, dry skin every morning. Follow with moisturizer and SPF. Avoid direct contact with eyes.",
+        "size": "30ml / 1.0 fl oz",
+        "images": [
+          "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=700&fit=crop&crop=center",
+          "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600&h=700&fit=crop&crop=center",
+          "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&h=700&fit=crop&crop=center"
+        ],
+        "category": "serums",
+        "skinTypes": [
+          "normal",
+          "dry",
+          "combination",
+          "oily"
+        ],
+        "benefits": [
+          "Brightening",
+          "Dark Spot Correction",
+          "Collagen Boost"
+        ],
+        "rating": 4.8,
+        "reviewCount": 1247,
+        "inStock": true,
+        "isSubscription": true,
+        "subscriptionPrice": 75
+      },
+      {
+        "id": "hydra-cream",
+        "name": "Hydra Cream",
+        "tagline": "Deep hydration that lasts.",
+        "price": 68,
+        "compareAt": 85,
+        "description": "Three molecular weights of hyaluronic acid hydrate every layer of skin simultaneously. High-weight HA plumps the surface, while low-weight HA penetrates deep for lasting moisture that holds 1000x its weight in water.",
+        "ingredients": "Tri-Molecular Hyaluronic Acid, Ceramides, Squalane, Niacinamide, Shea Butter, Panthenol",
+        "howToUse": "Apply a pea-sized amount to face and neck after serum. Use morning and evening.",
+        "size": "50ml / 1.7 fl oz",
+        "images": [
+          "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=700&fit=crop&crop=center",
+          "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&h=700&fit=crop&crop=center",
+          "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=700&fit=crop&crop=center"
+        ],
+        "category": "moisturizers",
+        "skinTypes": [
+          "dry",
+          "normal",
+          "combination"
+        ],
+        "benefits": [
+          "Deep Hydration",
+          "Barrier Repair",
+          "Soothing"
+        ],
+        "rating": 4.7,
+        "reviewCount": 893,
+        "inStock": true,
+        "isSubscription": true,
+        "subscriptionPrice": 57
+      },
+      {
+        "id": "eye-complex",
+        "name": "Eye Complex",
+        "tagline": "Awaken your eyes.",
+        "price": 72,
+        "compareAt": null,
+        "description": "Targeted treatment for the delicate eye area. Caffeine and peptides work together to reduce puffiness, diminish dark circles, and smooth fine lines. The cooling ceramic tip applicator depuffs on contact.",
+        "ingredients": "Caffeine, Peptide Complex, Vitamin C, Hyaluronic Acid, Arnica Extract, Cucumber Extract",
+        "howToUse": "Glide the ceramic tip under eyes each morning. Gently pat remaining product with ring finger until absorbed.",
+        "size": "15ml / 0.5 fl oz",
+        "images": [
+          "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=600&h=700&fit=crop&crop=center",
+          "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&h=700&fit=crop&crop=center",
+          "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600&h=700&fit=crop&crop=center"
+        ],
+        "category": "serums",
+        "skinTypes": [
+          "all"
+        ],
+        "benefits": [
+          "Depuffing",
+          "Dark Circle Reduction",
+          "Anti-Aging"
+        ],
+        "rating": 4.6,
+        "reviewCount": 567,
+        "inStock": true,
+        "isSubscription": true,
+        "subscriptionPrice": 61
+      }
+    ],
+    "answers": {
+      "q1": "dry",
+      "q2": "yes",
+      "q3": "aging",
+      "q4": "glow"
+    },
+    "date": "2026-06-30T21:09:52.364Z"
+  }
+]

@@ -1,0 +1,190 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Quiz — AURA Premium Skincare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FAF7F2', 'cream-dark': '#F0EBE3', warm: '#E8E0D4',
+        gold: '#C9A96E', 'gold-light': '#D4B87A', 'gold-dark': '#B8944F',
+        sage: '#8FA68A', rose: '#C4917B', charcoal: '#2C2C2C',
+        'text-primary': '#1A1A1A', 'text-secondary': '#5A5A5A', 'text-light': '#8A8A8A',
+      },
+      fontFamily: { serif: ['Playfair Display', 'Georgia', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
+    }
+  }
+}
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #FAF7F2; color: #1A1A1A; -webkit-font-smoothing: antialiased; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FAF7F2; }
+  ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 3px; }
+  .quiz-option { transition: all 0.3s ease; cursor: pointer; }
+  .quiz-option:hover { border-color: #C9A96E; background: #FAF7F2; }
+  .quiz-option.selected { border-color: #C9A96E; background: #F0EBE3; }
+</style>
+</head>
+<body>
+<nav class="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-md border-b border-warm/30">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex items-center justify-between">
+    <a href="/" class="font-serif text-2xl tracking-wide text-text-primary">AURA</a>
+    <div class="hidden md:flex items-center gap-8 font-sans text-sm text-text-secondary">
+      <a href="/shop" class="hover:text-gold transition-colors">Shop</a>
+      <a href="/quiz" class="text-gold font-medium">Skin Quiz</a>
+      <a href="/subscription" class="hover:text-gold transition-colors">Subscribe</a>
+      <a href="/reviews" class="hover:text-gold transition-colors">Reviews</a>
+    </div>
+  </div>
+</nav>
+
+<section class="pt-32 pb-24">
+  <div class="max-w-2xl mx-auto px-6 lg:px-12">
+    <div id="quizIntro" class="text-center">
+      <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold mb-4">Find Your Formula</p>
+      <h1 class="font-serif text-4xl md:text-5xl text-text-primary mb-4">Your Skin,<br><em class="text-gold">Your Regimen</em></h1>
+      <p class="font-sans text-text-secondary max-w-md mx-auto mb-10">Answer a few questions and we'll recommend the perfect products for your unique skin.</p>
+      <button onclick="startQuiz()" class="px-10 py-5 bg-charcoal text-cream rounded-full font-sans text-sm font-medium hover:bg-gold transition-all">Start the Quiz</button>
+    </div>
+
+    <div id="quizQuestions" class="hidden">
+      <div class="flex items-center gap-2 mb-8">
+        <div class="h-1 flex-1 bg-warm rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gold rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <span class="font-sans text-xs text-text-light flex-shrink-0" id="stepCounter">1/4</span>
+      </div>
+
+      <div id="q1" class="quiz-step">
+        <h2 class="font-serif text-2xl text-text-primary mb-6">How would you describe your skin?</h2>
+        <div class="space-y-3">
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q1', 'dry', this)">Dry — feels tight, flaky, or rough</div>
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q1', 'oily', this)">Oily — shiny, prone to breakouts</div>
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q1', 'combination', this)">Combination — oily T-zone, dry cheeks</div>
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q1', 'normal', this)">Normal — balanced, minimal concerns</div>
+        </div>
+      </div>
+
+      <div id="q2" class="quiz-step hidden">
+        <h2 class="font-serif text-2xl text-text-primary mb-6">Does your skin feel sensitive or reactive?</h2>
+        <div class="space-y-3">
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q2', 'yes', this)">Yes — redness, stinging, easily irritated</div>
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q2', 'no', this)">No — rarely react to products</div>
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q2', 'sometimes', this)">Sometimes — depends on the product</div>
+        </div>
+      </div>
+
+      <div id="q3" class="quiz-step hidden">
+        <h2 class="font-serif text-2xl text-text-primary mb-6">What's your main skin concern?</h2>
+        <div class="space-y-3">
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q3', 'brightening', this)">Dullness & dark spots</div>
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q3', 'aging', this)">Fine lines & wrinkles</div>
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q3', 'acne', this)">Breakouts & congestion</div>
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q3', 'redness', this)">Redness & uneven texture</div>
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q3', 'hydration', this)">Dryness & dehydration</div>
+        </div>
+      </div>
+
+      <div id="q4" class="quiz-step hidden">
+        <h2 class="font-serif text-2xl text-text-primary mb-6">What's your skincare goal?</h2>
+        <div class="space-y-3">
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q4', 'glow', this)">A radiant, luminous glow</div>
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q4', 'smooth', this)">Smooth, even texture</div>
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q4', 'firm', this)">Firmer, younger-looking skin</div>
+          <div class="quiz-option border border-warm/40 rounded-2xl p-5" onclick="selectOption('q4', 'calm', this)">Calm, soothed skin</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="quizResult" class="hidden">
+      <div class="text-center mb-10">
+        <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold mb-4">Your Results</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-text-primary mb-3">Your Skin Type: <em class="text-gold" id="resultSkinType"></em></h2>
+        <p class="font-sans text-text-secondary">Based on your answers, here are our recommendations for you.</p>
+      </div>
+      <div id="resultProducts" class="space-y-4 mb-10"></div>
+      <div class="text-center">
+        <a href="/shop" class="inline-flex px-8 py-4 bg-charcoal text-cream rounded-full font-sans text-sm font-medium hover:bg-gold transition-all">Shop All Products</a>
+        <button onclick="resetQuiz()" class="block mx-auto mt-4 font-sans text-sm text-text-light hover:text-gold transition-colors">Retake Quiz</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const answers = {};
+let currentStep = 0;
+const totalSteps = 4;
+
+function startQuiz() {
+  document.getElementById('quizIntro').classList.add('hidden');
+  document.getElementById('quizQuestions').classList.remove('hidden');
+  showStep(0);
+}
+
+function showStep(index) {
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.add('hidden'));
+  const steps = document.querySelectorAll('.quiz-step');
+  if (steps[index]) steps[index].classList.remove('hidden');
+  document.getElementById('stepCounter').textContent = `${index + 1}/${totalSteps}`;
+  document.getElementById('progressBar').style.width = `${((index + 1) / totalSteps) * 100}%`;
+  currentStep = index;
+}
+
+function selectOption(question, value, el) {
+  answers[question] = value;
+  document.querySelectorAll(`#${question} .quiz-option`).forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+
+  if (currentStep < totalSteps - 1) {
+    setTimeout(() => showStep(currentStep + 1), 300);
+  } else {
+    submitQuiz();
+  }
+}
+
+async function submitQuiz() {
+  document.getElementById('quizQuestions').classList.add('hidden');
+  document.getElementById('quizResult').classList.remove('hidden');
+  document.getElementById('progressBar').style.width = '100%';
+
+  const res = await fetch('/api/quiz', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ answers })
+  });
+  const data = await res.json();
+
+  const skinTypeMap = { dry: 'Dry', oily: 'Oily', combination: 'Combination', normal: 'Normal' };
+  document.getElementById('resultSkinType').textContent = skinTypeMap[data.skinType] || 'Normal';
+
+  document.getElementById('resultProducts').innerHTML = data.recommended.map(p => `
+    <a href="/product/${p.id}" class="block bg-white rounded-2xl p-4 border border-warm/20 hover:border-gold transition-all">
+      <div class="flex items-center gap-4">
+        <img src="${p.images[0]}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover flex-shrink-0">
+        <div class="flex-1">
+          <h3 class="font-sans text-sm font-medium text-text-primary">${p.name}</h3>
+          <p class="font-sans text-xs text-text-light">${p.tagline}</p>
+        </div>
+        <span class="font-serif text-lg text-text-primary">$${p.price}</span>
+      </div>
+    </a>
+  `).join('');
+}
+
+function resetQuiz() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  currentStep = 0;
+  document.getElementById('quizResult').classList.add('hidden');
+  document.getElementById('quizIntro').classList.remove('hidden');
+  document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+}
+</script>
+</body>
+</html>

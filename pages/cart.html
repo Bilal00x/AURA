@@ -1,0 +1,159 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart — AURA Premium Skincare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FAF7F2', 'cream-dark': '#F0EBE3', warm: '#E8E0D4',
+        gold: '#C9A96E', 'gold-light': '#D4B87A', 'gold-dark': '#B8944F',
+        sage: '#8FA68A', rose: '#C4917B', charcoal: '#2C2C2C',
+        'text-primary': '#1A1A1A', 'text-secondary': '#5A5A5A', 'text-light': '#8A8A8A',
+      },
+      fontFamily: { serif: ['Playfair Display', 'Georgia', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
+    }
+  }
+}
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #FAF7F2; color: #1A1A1A; -webkit-font-smoothing: antialiased; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FAF7F2; }
+  ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 3px; }
+</style>
+</head>
+<body>
+<nav class="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-md border-b border-warm/30">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex items-center justify-between">
+    <a href="/" class="font-serif text-2xl tracking-wide text-text-primary">AURA</a>
+    <div class="hidden md:flex items-center gap-8 font-sans text-sm text-text-secondary">
+      <a href="/shop" class="hover:text-gold transition-colors">Shop</a>
+      <a href="/quiz" class="hover:text-gold transition-colors">Skin Quiz</a>
+      <a href="/subscription" class="hover:text-gold transition-colors">Subscribe</a>
+      <a href="/reviews" class="hover:text-gold transition-colors">Reviews</a>
+      <a href="/cart" class="text-gold font-medium relative">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span class="absolute -top-2 -right-2 w-4 h-4 bg-gold text-white text-[10px] rounded-full flex items-center justify-center font-medium" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="pt-28 pb-24">
+  <div class="max-w-4xl mx-auto px-6 lg:px-12">
+    <h1 class="font-serif text-4xl md:text-5xl text-text-primary mb-2">Your Cart</h1>
+    <p class="font-sans text-text-secondary mb-12" id="cartTagline">Free shipping on orders over $50</p>
+
+    <div id="cartEmpty" class="text-center py-20 hidden">
+      <svg class="w-20 h-20 text-warm mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+      <h2 class="font-serif text-2xl text-text-primary mb-2">Your cart is empty</h2>
+      <p class="font-sans text-text-secondary mb-8">But it doesn't have to be. Discover our clinically proven formulas.</p>
+      <a href="/shop" class="inline-flex px-8 py-4 bg-charcoal text-cream rounded-full font-sans text-sm font-medium hover:bg-gold transition-all">Shop Now</a>
+    </div>
+
+    <div id="cartContent" class="hidden">
+      <div class="space-y-4 mb-8" id="cartItems"></div>
+
+      <div class="bg-white rounded-3xl p-8 border border-warm/20">
+        <div class="space-y-3 mb-6">
+          <div class="flex justify-between font-sans text-sm">
+            <span class="text-text-secondary">Subtotal</span>
+            <span class="text-text-primary font-medium" id="subtotal">$0.00</span>
+          </div>
+          <div class="flex justify-between font-sans text-sm">
+            <span class="text-text-secondary">Shipping</span>
+            <span class="text-text-primary font-medium" id="shipping">$0.00</span>
+          </div>
+          <div class="border-t border-warm/30 pt-3 flex justify-between font-sans text-base">
+            <span class="font-medium text-text-primary">Total</span>
+            <span class="font-serif text-2xl text-text-primary" id="total">$0.00</span>
+          </div>
+        </div>
+        <a href="/checkout" class="block w-full text-center px-8 py-4 bg-charcoal text-cream rounded-full font-sans text-sm font-medium hover:bg-gold transition-all">Proceed to Checkout</a>
+        <a href="/shop" class="block w-full text-center mt-3 font-sans text-sm text-text-light hover:text-gold transition-colors">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+let cartData = { items: [], subtotal: 0, shipping: 0, total: 0 };
+
+function renderCart() {
+  const cart = JSON.parse(localStorage.getItem('aura-cart') || '[]');
+  const empty = document.getElementById('cartEmpty');
+  const content = document.getElementById('cartContent');
+  const items = document.getElementById('cartItems');
+
+  if (!cart.length) {
+    empty.classList.remove('hidden');
+    content.classList.add('hidden');
+    document.getElementById('cartCount').textContent = '0';
+    return;
+  }
+
+  empty.classList.add('hidden');
+  content.classList.remove('hidden');
+
+  fetch('/api/cart/calculate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items: cart })
+  })
+  .then(r => r.json())
+  .then(data => {
+    cartData = data;
+    items.innerHTML = data.items.map(item => `
+      <div class="bg-white rounded-2xl p-4 flex items-center gap-4 border border-warm/20">
+        <img src="${item.product.images[0]}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover flex-shrink-0">
+        <div class="flex-1 min-w-0">
+          <h3 class="font-sans text-sm font-medium text-text-primary">${item.name}</h3>
+          ${item.isSubscription ? '<span class="text-[10px] text-sage font-sans font-medium">Subscription — 15% off</span>' : ''}
+          <div class="font-sans text-sm text-text-light mt-1">$${item.unitPrice} each</div>
+        </div>
+        <div class="flex items-center border border-warm/40 rounded-full">
+          <button class="w-8 h-8 flex items-center justify-center font-sans text-sm hover:text-gold" onclick="updateCartItem('${item.productId}', ${item.isSubscription}, -1)">−</button>
+          <span class="w-8 text-center font-sans text-sm">${item.quantity}</span>
+          <button class="w-8 h-8 flex items-center justify-center font-sans text-sm hover:text-gold" onclick="updateCartItem('${item.productId}', ${item.isSubscription}, 1)">+</button>
+        </div>
+        <div class="text-right flex-shrink-0">
+          <div class="font-sans text-sm font-medium text-text-primary">$${(item.lineTotal).toFixed(2)}</div>
+          <button class="font-sans text-xs text-text-light hover:text-rose transition-colors" onclick="removeCartItem('${item.productId}', ${item.isSubscription})">Remove</button>
+        </div>
+      </div>
+    `).join('');
+    document.getElementById('subtotal').textContent = '$' + data.subtotal.toFixed(2);
+    document.getElementById('shipping').textContent = data.shipping === 0 ? 'Free' : '$' + data.shipping.toFixed(2);
+    document.getElementById('total').textContent = '$' + data.total.toFixed(2);
+    document.getElementById('cartCount').textContent = cart.reduce((s,i) => s + i.quantity, 0);
+  });
+}
+
+function updateCartItem(id, isSub, delta) {
+  let cart = JSON.parse(localStorage.getItem('aura-cart') || '[]');
+  const item = cart.find(i => i.productId === id && i.isSubscription === isSub);
+  if (item) {
+    item.quantity += delta;
+    if (item.quantity <= 0) cart = cart.filter(i => !(i.productId === id && i.isSubscription === isSub));
+  }
+  localStorage.setItem('aura-cart', JSON.stringify(cart));
+  renderCart();
+}
+
+function removeCartItem(id, isSub) {
+  let cart = JSON.parse(localStorage.getItem('aura-cart') || '[]');
+  cart = cart.filter(i => !(i.productId === id && i.isSubscription === isSub));
+  localStorage.setItem('aura-cart', JSON.stringify(cart));
+  renderCart();
+}
+
+renderCart();
+</script>
+</body>
+</html>

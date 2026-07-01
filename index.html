@@ -1,0 +1,1196 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA — Premium Skincare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FAF7F2',
+        'cream-dark': '#F0EBE3',
+        warm: '#E8E0D4',
+        gold: '#C9A96E',
+        'gold-light': '#D4B87A',
+        'gold-dark': '#B8944F',
+        sage: '#8FA68A',
+        rose: '#C4917B',
+        charcoal: '#2C2C2C',
+        'text-primary': '#1A1A1A',
+        'text-secondary': '#5A5A5A',
+        'text-light': '#8A8A8A',
+      },
+      fontFamily: {
+        serif: ['Playfair Display', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+}
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #FAF7F2;
+    color: #1A1A1A;
+    -webkit-font-smoothing: antialiased;
+  }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: auto; }
+  .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+  .font-sans { font-family: 'Inter', system-ui, sans-serif; }
+
+  /* Hero */
+  .hero-product {
+    animation: heroFadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  @keyframes heroFadeIn {
+    to { opacity: 1; transform: scale(1); }
+  }
+  .hero-float {
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  .badge-counter {
+    animation: badgeFadeIn 0.8s 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  @keyframes badgeFadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Marquee */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 30s linear infinite;
+  }
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* 360 Showcase */
+  .spin-canvas-container {
+    cursor: grab;
+    touch-action: none;
+  }
+  .spin-canvas-container:active { cursor: grabbing; }
+  .spin-hint {
+    animation: spinHint 2s ease-in-out infinite;
+  }
+  @keyframes spinHint {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(15px); }
+    75% { transform: translateX(-15px); }
+  }
+
+  /* Ingredient Timeline */
+  .timeline-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+  .timeline-line.animated {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 2s ease-out;
+  }
+
+  /* Before After Slider */
+  .ba-container { position: relative; overflow: hidden; cursor: ew-resize; touch-action: none; }
+  .ba-before { position: absolute; inset: 0; overflow: hidden; }
+  .ba-after { position: relative; }
+  .ba-slider-line {
+    position: absolute; top: 0; bottom: 0; width: 3px;
+    background: white; z-index: 10; pointer-events: none;
+    box-shadow: 0 0 12px rgba(0,0,0,0.3);
+  }
+  .ba-handle {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    width: 48px; height: 48px; background: white;
+    border-radius: 50%; z-index: 11; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+
+  /* FAQ */
+  .faq-content {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+  }
+  .faq-content.open {
+    max-height: 200px;
+  }
+  .faq-icon {
+    transition: transform 0.3s ease-out;
+  }
+  .faq-icon.open {
+    transform: rotate(45deg);
+  }
+
+  /* CTA Pulse */
+  .cta-pulse {
+    animation: ctaPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes ctaPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(201, 169, 110, 0); }
+  }
+
+  /* Stars */
+  .star-twinkle {
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s ease-out;
+  }
+  .star-twinkle.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Ambient gradient */
+  .ambient-bg {
+    background: linear-gradient(135deg, #FAF7F2, #F0EBE3, #E8E0D4, #FAF7F2);
+    background-size: 400% 400%;
+    animation: ambientShift 8s ease-in-out infinite;
+  }
+  @keyframes ambientShift {
+    0%, 100% { background-position: 0% 50%; }
+    25% { background-position: 100% 0%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(40px); }
+  .reveal.active { opacity: 1; transform: translateY(0); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); }
+  .reveal-left.active { opacity: 1; transform: translateX(0); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal-right { opacity: 0; transform: translateX(40px); }
+  .reveal-right.active { opacity: 1; transform: translateX(0); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal-scale { opacity: 0; transform: scale(0.8); }
+  .reveal-scale.active { opacity: 1; transform: scale(1); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .hero-float { animation: none !important; }
+    .marquee-track { animation: none !important; }
+    .cta-pulse { animation: none !important; }
+    .ambient-bg { animation: none !important; }
+    .reveal, .reveal-left, .reveal-right, .reveal-scale {
+      opacity: 1 !important; transform: none !important;
+    }
+  }
+
+  /* Mobile tweaks */
+  @media (max-width: 768px) {
+    .hero-float { animation-duration: 6s; }
+    .marquee-track { animation-duration: 20s; }
+  }
+
+  /* Smooth section spacing */
+  section { position: relative; }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FAF7F2; }
+  ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 3px; }
+
+  /* Testimonial card */
+  .testimonial-card { min-width: 350px; max-width: 400px; }
+  @media (max-width: 768px) {
+    .testimonial-card { min-width: 280px; max-width: 320px; }
+  }
+  .testimonials-track {
+    display: flex; gap: 24px;
+    animation: scrollTestimonials 40s linear infinite;
+  }
+  .testimonials-track:hover { animation-play-state: paused; }
+  @keyframes scrollTestimonials {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 12px)); }
+  }
+
+  /* Lazy image loading */
+  img[data-src] { opacity: 0; transition: opacity 0.5s ease; }
+  img.loaded { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-md border-b border-warm/30">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex items-center justify-between">
+    <a href="#" class="font-serif text-2xl tracking-wide text-text-primary">AURA</a>
+    <div class="hidden md:flex items-center gap-8 font-sans text-sm text-text-secondary">
+      <a href="/shop" class="hover:text-gold transition-colors">Shop</a>
+      <a href="/quiz" class="hover:text-gold transition-colors">Skin Quiz</a>
+      <a href="/subscription" class="hover:text-gold transition-colors">Subscribe</a>
+      <a href="/reviews" class="hover:text-gold transition-colors">Reviews</a>
+      <a href="/cart" class="relative hover:text-gold transition-colors" id="navCart">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span class="absolute -top-2 -right-2 w-4 h-4 bg-gold text-white text-[10px] rounded-full flex items-center justify-center font-medium" id="cartCount">0</span>
+      </a>
+      <a href="/shop" class="ml-4 px-6 py-2.5 bg-charcoal text-cream rounded-full text-sm font-medium hover:bg-gold transition-colors">Shop Now</a>
+    </div>
+    <button id="mobileMenuBtn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
+      <span class="block w-6 h-0.5 bg-charcoal transition-all"></span>
+      <span class="block w-6 h-0.5 bg-charcoal transition-all"></span>
+      <span class="block w-4 h-0.5 bg-charcoal transition-all"></span>
+    </button>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-warm/30 px-6 py-6 space-y-4">
+    <a href="/shop" class="block font-sans text-sm text-text-secondary">Shop</a>
+    <a href="/quiz" class="block font-sans text-sm text-text-secondary">Skin Quiz</a>
+    <a href="/subscription" class="block font-sans text-sm text-text-secondary">Subscribe</a>
+    <a href="/reviews" class="block font-sans text-sm text-text-secondary">Reviews</a>
+    <a href="/shop" class="block w-full text-center px-6 py-2.5 bg-charcoal text-cream rounded-full text-sm font-medium">Shop Now</a>
+  </div>
+</nav>
+
+<!-- ============ 1. HERO ============ -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20" style="background: linear-gradient(180deg, #FAF7F2 0%, #F0EBE3 100%);">
+  <!-- Decorative circles -->
+  <div class="absolute top-1/4 left-10 w-72 h-72 bg-gold/5 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-rose/5 rounded-full blur-3xl"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 w-full grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <!-- Left: Copy -->
+    <div class="text-center lg:text-left z-10">
+      <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold mb-6 opacity-0" id="heroLabel">Clean Science Skincare</p>
+      <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.1] text-text-primary mb-6 opacity-0" id="heroHeading">
+        Your Skin<br>Deserves<br><em class="text-gold">the Truth</em>
+      </h1>
+      <p class="font-sans text-base md:text-lg text-text-secondary leading-relaxed mb-10 max-w-md mx-auto lg:mx-0 opacity-0" id="heroSub">
+        Clinically formulated with potent botanicals.<br>Visible results in 14 days, guaranteed.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start opacity-0" id="heroCta">
+        <a href="#cta" class="inline-flex items-center justify-center px-8 py-4 bg-charcoal text-cream rounded-full font-sans text-sm font-medium hover:bg-gold transition-all duration-300">
+          Discover the Formula
+          <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="#story" class="inline-flex items-center justify-center px-8 py-4 border border-charcoal/20 text-charcoal rounded-full font-sans text-sm font-medium hover:border-gold hover:text-gold transition-all duration-300">
+          Our Story
+        </a>
+      </div>
+      <!-- Badge -->
+      <div class="badge-counter mt-12 inline-flex items-center gap-3 bg-white/70 backdrop-blur-sm rounded-2xl px-6 py-3 border border-warm/40" id="heroBadge">
+        <div class="w-10 h-10 bg-gold/10 rounded-full flex items-center justify-center">
+          <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <div>
+          <div class="font-sans text-sm font-semibold text-text-primary"><span id="counter97">0</span>% saw a difference</div>
+          <div class="font-sans text-xs text-text-light">in 14 days · clinical study</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Product Image -->
+    <div class="relative flex items-center justify-center">
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="w-80 h-80 bg-gold/8 rounded-full blur-3xl"></div>
+      </div>
+      <!-- Product -->
+      <div class="hero-product hero-float relative" id="heroProduct">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=700&fit=crop&crop=center" alt="AURA Radiance Serum bottle on marble surface" class="w-full max-w-sm rounded-3xl shadow-2xl" loading="eager">
+          <!-- Floating droplet -->
+          <div class="absolute -top-4 -right-4 w-16 h-16 bg-gradient-to-br from-gold/30 to-gold/10 rounded-full flex items-center justify-center hero-float" style="animation-delay: 1s;">
+            <svg class="w-8 h-8 text-gold/60" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+          </div>
+          <!-- Reflection -->
+          <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-3/4 h-16 bg-gradient-to-b from-charcoal/5 to-transparent rounded-full blur-xl"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+    <span class="font-sans text-[10px] tracking-[0.2em] uppercase text-text-light">Scroll</span>
+    <div class="w-5 h-8 border border-text-light/40 rounded-full flex justify-center pt-1.5">
+      <div class="w-1 h-2 bg-text-light/60 rounded-full animate-bounce"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. TRUST BAR ============ -->
+<section class="py-12 bg-white/50 border-y border-warm/30 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 mb-6 text-center">
+    <p class="font-sans text-xs tracking-[0.2em] uppercase text-text-light">Trusted by</p>
+  </div>
+  <div class="relative overflow-hidden" id="trustBar">
+    <div class="marquee-track">
+      <div class="flex items-center gap-16 px-8">
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Vogue</span>
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Harper's Bazaar</span>
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Allure</span>
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Cosmopolitan</span>
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Elle</span>
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Glamour</span>
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Marie Claire</span>
+        <span class="font-sans text-sm text-gold whitespace-nowrap">+50,000 Women Transformed</span>
+      </div>
+      <div class="flex items-center gap-16 px-8">
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Vogue</span>
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Harper's Bazaar</span>
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Allure</span>
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Cosmopolitan</span>
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Elle</span>
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Glamour</span>
+        <span class="font-serif text-xl text-text-light/50 whitespace-nowrap">Marie Claire</span>
+        <span class="font-sans text-sm text-gold whitespace-nowrap">+50,000 Women Transformed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. DETAIL EXPLORER ============ -->
+<section id="story" class="py-24 lg:py-32 bg-cream">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold mb-4">Detail Explorer</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-text-primary mb-4">Every Detail,<br><em>Precisely Crafted</em></h2>
+      <p class="font-sans text-text-secondary max-w-lg mx-auto">Click on a feature below to explore the craftsmanship.</p>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-12 items-center">
+      <div class="lg:col-span-2 reveal-scale">
+        <div class="relative bg-white rounded-3xl p-8 shadow-sm border border-warm/30">
+          <div class="relative aspect-square max-h-[500px] mx-auto overflow-hidden rounded-xl" id="detailContainer">
+            <img id="detailImage" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop" alt="AURA Serum detail view" class="w-full h-full object-contain select-none" draggable="false">
+          </div>
+          <div class="flex justify-center gap-2 mt-4">
+            <span class="w-2 h-2 rounded-full bg-gold detail-dot" data-index="0"></span>
+            <span class="w-2 h-2 rounded-full bg-warm detail-dot" data-index="1"></span>
+            <span class="w-2 h-2 rounded-full bg-warm detail-dot" data-index="2"></span>
+          </div>
+        </div>
+      </div>
+      <div class="space-y-8">
+        <div class="reveal-right cursor-pointer group" id="detailCaption0" onclick="showDetail(0)">
+          <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-3 group-hover:bg-gold/20 transition-colors">
+            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-serif text-lg text-text-primary mb-1">Precision Micro-Pump</h3>
+          <p class="font-sans text-sm text-text-secondary leading-relaxed">Zero-waste dosing delivers exactly 0.5ml per press. No excess, no mess.</p>
+          <div class="mt-3 h-0.5 bg-warm rounded-full overflow-hidden"><div class="h-full bg-gold rounded-full transition-all duration-500" id="detailProgress0" style="width: 100%"></div></div>
+        </div>
+        <div class="reveal-right cursor-pointer group" style="transition-delay: 0.15s;" id="detailCaption1" onclick="showDetail(1)">
+          <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-3 group-hover:bg-gold/20 transition-colors">
+            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          </div>
+          <h3 class="font-serif text-lg text-text-primary mb-1">Recyclable Glass Vessel</h3>
+          <p class="font-sans text-sm text-text-secondary leading-relaxed">Heavy-wall borosilicate glass preserves active potency for 24 months.</p>
+          <div class="mt-3 h-0.5 bg-warm rounded-full overflow-hidden"><div class="h-full bg-gold rounded-full transition-all duration-500" style="width: 0%" id="detailProgress1"></div></div>
+        </div>
+        <div class="reveal-right cursor-pointer group" style="transition-delay: 0.3s;" id="detailCaption2" onclick="showDetail(2)">
+          <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-3 group-hover:bg-gold/20 transition-colors">
+            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="font-serif text-lg text-text-primary mb-1">Airtight Seal</h3>
+          <p class="font-sans text-sm text-text-secondary leading-relaxed">Medical-grade silicone gasket prevents oxidation of Vitamin C derivatives.</p>
+          <div class="mt-3 h-0.5 bg-warm rounded-full overflow-hidden"><div class="h-full bg-gold rounded-full transition-all duration-500" style="width: 0%" id="detailProgress2"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. INGREDIENT STORY ============ -->
+<section id="ingredients" class="py-24 lg:py-32 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-20 reveal">
+      <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold mb-4">Active Ingredients</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-text-primary mb-4">Nature Meets<br><em>Clinical Science</em></h2>
+      <p class="font-sans text-text-secondary max-w-lg mx-auto">Each ingredient is selected for proven efficacy at clinical concentration.</p>
+    </div>
+
+    <!-- Timeline SVG -->
+    <div class="hidden lg:block absolute left-1/2 -translate-x-1/2 w-px h-full pointer-events-none" style="top: 0; bottom: 0;">
+      <svg class="w-px h-full" viewBox="0 0 2 1000" preserveAspectRatio="none">
+        <line x1="1" y1="0" x2="1" y2="1000" stroke="#E8E0D4" stroke-width="1"/>
+        <line class="timeline-line" id="timelineSvg" x1="1" y1="0" x2="1" y2="1000" stroke="#C9A96E" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Ingredient 1 -->
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-24">
+      <div class="reveal-left">
+        <div class="relative rounded-3xl overflow-hidden aspect-[4/3] bg-cream">
+          <img data-src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=700&h=500&fit=crop" alt="Vitamin C oranges macro photography" class="w-full h-full object-cover lazy-img" loading="lazy">
+          <div class="absolute top-4 left-4 bg-gold/90 text-white px-3 py-1 rounded-full text-xs font-sans font-medium">01 — Vitamin C</div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="inline-flex items-center gap-2 bg-gold/10 text-gold px-4 py-1.5 rounded-full text-xs font-sans font-medium mb-4">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          Hero Active
+        </div>
+        <h3 class="font-serif text-3xl md:text-4xl text-text-primary mb-4">Stabilized <em class="text-gold">Vitamin C</em></h3>
+        <p class="font-sans text-text-secondary leading-relaxed mb-6">
+          Our 15% L-ascorbic acid complex is stabilized at pH 3.2 for maximum penetration. Brightens uneven tone, fades dark spots, and boosts collagen production — all within 14 days of consistent use.
+        </p>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="text-center p-3 bg-cream rounded-xl">
+            <div class="font-serif text-2xl text-gold">15%</div>
+            <div class="font-sans text-xs text-text-light mt-1">Concentration</div>
+          </div>
+          <div class="text-center p-3 bg-cream rounded-xl">
+            <div class="font-serif text-2xl text-gold">2x</div>
+            <div class="font-sans text-xs text-text-light mt-1">Absorption</div>
+          </div>
+          <div class="text-center p-3 bg-cream rounded-xl">
+            <div class="font-serif text-2xl text-gold">14d</div>
+            <div class="font-sans text-xs text-text-light mt-1">Results</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ingredient 2 -->
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-24">
+      <div class="reveal-right order-1 lg:order-2">
+        <div class="relative rounded-3xl overflow-hidden aspect-[4/3] bg-cream">
+          <img data-src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=700&h=500&fit=crop" alt="Hyaluronic acid moisture drops macro" class="w-full h-full object-cover lazy-img" loading="lazy">
+          <div class="absolute top-4 right-4 bg-sage/90 text-white px-3 py-1 rounded-full text-xs font-sans font-medium">02 — Hyaluronic Acid</div>
+        </div>
+      </div>
+      <div class="reveal-left order-2 lg:order-1 lg:pl-8">
+        <div class="inline-flex items-center gap-2 bg-sage/10 text-sage px-4 py-1.5 rounded-full text-xs font-sans font-medium mb-4">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 11H9v-2h2v2zm0-4H9V5h2v4z"/></svg>
+          Multi-Weight
+        </div>
+        <h3 class="font-serif text-3xl md:text-4xl text-text-primary mb-4">Multi-Weight <em class="text-sage">Hyaluronic Acid</em></h3>
+        <p class="font-sans text-text-secondary leading-relaxed mb-6">
+          Three molecular weights hydrate every layer of skin simultaneously. High-weight HA plumps the surface, while low-weight HA penetrates deep for lasting moisture that holds 1000x its weight in water.
+        </p>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="text-center p-3 bg-cream rounded-xl">
+            <div class="font-serif text-2xl text-sage">3</div>
+            <div class="font-sans text-xs text-text-light mt-1">Molecular Weights</div>
+          </div>
+          <div class="text-center p-3 bg-cream rounded-xl">
+            <div class="font-serif text-2xl text-sage">98%</div>
+            <div class="font-sans text-xs text-text-light mt-1">Hydration Boost</div>
+          </div>
+          <div class="text-center p-3 bg-cream rounded-xl">
+            <div class="font-serif text-2xl text-sage">72h</div>
+            <div class="font-sans text-xs text-text-light mt-1">Moisture Lock</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ingredient 3 -->
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div class="reveal-left">
+        <div class="relative rounded-3xl overflow-hidden aspect-[4/3] bg-cream">
+          <img data-src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=700&h=500&fit=crop" alt="Argan oil golden liquid macro" class="w-full h-full object-cover lazy-img" loading="lazy">
+          <div class="absolute top-4 left-4 bg-rose/90 text-white px-3 py-1 rounded-full text-xs font-sans font-medium">03 — Argan Oil</div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="inline-flex items-center gap-2 bg-rose/10 text-rose px-4 py-1.5 rounded-full text-xs font-sans font-medium mb-4">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z" clip-rule="evenodd"/></svg>
+          Organic
+        </div>
+        <h3 class="font-serif text-3xl md:text-4xl text-text-primary mb-4">Cold-Pressed <em class="text-rose">Argan Oil</em></h3>
+        <p class="font-sans text-text-secondary leading-relaxed mb-6">
+          Sourced from Moroccan cooperatives, our cold-pressed argan oil delivers essential fatty acids and Vitamin E. Restores the skin barrier, softens fine lines, and leaves a luminous, non-greasy finish.
+        </p>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="text-center p-3 bg-cream rounded-xl">
+            <div class="font-serif text-2xl text-rose">100%</div>
+            <div class="font-sans text-xs text-text-light mt-1">Organic</div>
+          </div>
+          <div class="text-center p-3 bg-cream rounded-xl">
+            <div class="font-serif text-2xl text-rose">Cold</div>
+            <div class="font-sans text-xs text-text-light mt-1">Pressed</div>
+          </div>
+          <div class="text-center p-3 bg-cream rounded-xl">
+            <div class="font-serif text-2xl text-rose">89%</div>
+            <div class="font-sans text-xs text-text-light mt-1">Barrier Repair</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. BEFORE & AFTER ============ -->
+<section id="results" class="py-24 lg:py-32 bg-cream">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold mb-4">Proven Results</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-text-primary mb-4">Real People,<br><em>Real Transformation</em></h2>
+      <p class="font-sans text-text-secondary max-w-lg mx-auto">Unretouched. Unfiltered. Unmistakable.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Before/After Slider -->
+      <div class="reveal-scale">
+        <div class="ba-container rounded-3xl overflow-hidden shadow-lg aspect-[4/3]" id="baSlider">
+          <!-- After (full width behind) -->
+          <div class="ba-after w-full h-full">
+            <img data-src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700&h=525&fit=crop&crop=face" alt="After treatment - radiant skin" class="w-full h-full object-cover lazy-img" loading="lazy">
+          </div>
+          <!-- Before (clipped) — same image, desaturated via CSS -->
+          <div class="ba-before w-full h-full" id="baBeforeClip" style="clip-path: inset(0 50% 0 0); filter: saturate(0.3) brightness(0.85) contrast(0.9);">
+            <img data-src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700&h=525&fit=crop&crop=face" alt="Before treatment - dull skin" class="w-full h-full object-cover lazy-img" loading="lazy">
+          </div>
+          <!-- Slider line -->
+          <div class="ba-slider-line" id="baLine" style="left: 50%;"></div>
+          <div class="ba-handle" id="baHandle" style="left: 50%;">
+            <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/>
+            </svg>
+          </div>
+          <!-- Labels -->
+          <div class="absolute top-4 left-4 bg-charcoal/80 text-cream px-3 py-1 rounded-full text-xs font-sans z-20">Before</div>
+          <div class="absolute top-4 right-4 bg-gold/90 text-white px-3 py-1 rounded-full text-xs font-sans z-20">After</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="space-y-8">
+        <div class="reveal-right">
+          <div class="flex items-end gap-3 mb-2">
+            <span class="font-serif text-5xl md:text-6xl text-gold counter" data-target="84">0</span>
+            <span class="font-serif text-2xl text-gold">%</span>
+          </div>
+          <p class="font-sans text-text-secondary">texture improvement in clinical trial participants</p>
+          <div class="mt-3 h-1.5 bg-warm rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-gold to-gold-light rounded-full counter-bar" data-width="84"></div></div>
+        </div>
+        <div class="reveal-right" style="transition-delay: 0.15s;">
+          <div class="flex items-end gap-3 mb-2">
+            <span class="font-serif text-5xl md:text-6xl text-gold counter" data-target="92">0</span>
+            <span class="font-serif text-2xl text-gold">%</span>
+          </div>
+          <p class="font-sans text-text-secondary">reported visible glow within 14 days</p>
+          <div class="mt-3 h-1.5 bg-warm rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-gold to-gold-light rounded-full counter-bar" data-width="92"></div></div>
+        </div>
+        <div class="reveal-right" style="transition-delay: 0.3s;">
+          <div class="flex items-end gap-3 mb-2">
+            <span class="font-serif text-5xl md:text-6xl text-gold counter" data-target="76">0</span>
+            <span class="font-serif text-2xl text-gold">%</span>
+          </div>
+          <p class="font-sans text-text-secondary">reduction in fine lines after 8 weeks</p>
+          <div class="mt-3 h-1.5 bg-warm rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-gold to-gold-light rounded-full counter-bar" data-width="76"></div></div>
+        </div>
+        <p class="font-sans text-xs text-text-light mt-4">*Based on a 12-week independent clinical study of 200 participants.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. ROUTINE STEPS ============ -->
+<section class="py-24 lg:py-32 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold mb-4">Simple Ritual</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-text-primary mb-4">Three Steps to<br><em>Radiant Skin</em></h2>
+      <p class="font-sans text-text-secondary max-w-lg mx-auto">A minimalist routine that fits any lifestyle. Morning or evening, the results speak.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Step 1 -->
+      <div class="group reveal-scale" style="transition-delay: 0s;">
+        <div class="relative rounded-3xl overflow-hidden aspect-[3/4] mb-6">
+          <img data-src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=500&h=667&fit=crop" alt="Step 1: Apply serum to fingertips" class="w-full h-full object-cover lazy-img group-hover:scale-105 transition-transform duration-700" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent"></div>
+          <div class="absolute bottom-6 left-6">
+            <span class="font-serif text-5xl text-white/90 step-number">01</span>
+          </div>
+        </div>
+        <h3 class="font-serif text-xl text-text-primary mb-2">Cleanse & Prep</h3>
+        <p class="font-sans text-sm text-text-secondary leading-relaxed">Start with freshly cleansed, slightly damp skin. Pat dry gently — never rub.</p>
+      </div>
+      <!-- Step 2 -->
+      <div class="group reveal-scale" style="transition-delay: 0.2s;">
+        <div class="relative rounded-3xl overflow-hidden aspect-[3/4] mb-6">
+          <img data-src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=500&h=667&fit=crop" alt="Step 2: Apply serum to skin" class="w-full h-full object-cover lazy-img group-hover:scale-105 transition-transform duration-700" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent"></div>
+          <div class="absolute bottom-6 left-6">
+            <span class="font-serif text-5xl text-white/90 step-number">02</span>
+          </div>
+        </div>
+        <h3 class="font-serif text-xl text-text-primary mb-2">Apply the Serum</h3>
+        <p class="font-sans text-sm text-text-secondary leading-relaxed">Dispense 2–3 drops onto fingertips. Press gently into skin using upward motions.</p>
+      </div>
+      <!-- Step 3 -->
+      <div class="group reveal-scale" style="transition-delay: 0.4s;">
+        <div class="relative rounded-3xl overflow-hidden aspect-[3/4] mb-6">
+          <img data-src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=500&h=667&fit=crop" alt="Step 3: Blend and let absorb" class="w-full h-full object-cover lazy-img group-hover:scale-105 transition-transform duration-700" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent"></div>
+          <div class="absolute bottom-6 left-6">
+            <span class="font-serif text-5xl text-white/90 step-number">03</span>
+          </div>
+        </div>
+        <h3 class="font-serif text-xl text-text-primary mb-2">Blend & Protect</h3>
+        <p class="font-sans text-sm text-text-secondary leading-relaxed">Allow 60 seconds to absorb. Follow with moisturizer and SPF in the morning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. TESTIMONIALS ============ -->
+<section class="py-24 lg:py-32 bg-cream overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 mb-16">
+    <div class="text-center reveal">
+      <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold mb-4">What They Say</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-text-primary mb-4">Stories from<br><em>Our Community</em></h2>
+    </div>
+  </div>
+  <div class="overflow-hidden" id="testimonialsTrack">
+    <div class="testimonials-track">
+      <!-- Cards (duplicated for infinite scroll) -->
+      <div class="testimonial-card flex-shrink-0 bg-white rounded-3xl p-8 shadow-sm border border-warm/20">
+        <div class="flex gap-1 mb-4 testimonial-stars" data-stars="5">
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="font-sans text-sm text-text-primary leading-relaxed mb-6">"I've tried everything for my hyperpigmentation. This serum is the first product that actually delivered visible brightening in under two weeks. My dermatologist was impressed."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Sarah M." class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <div class="font-sans text-sm font-medium text-text-primary">Sarah M.</div>
+            <div class="font-sans text-xs text-text-light">Verified Purchase · 38</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card flex-shrink-0 bg-white rounded-3xl p-8 shadow-sm border border-warm/20">
+        <div class="flex gap-1 mb-4 testimonial-stars" data-stars="5">
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="font-sans text-sm text-text-primary leading-relaxed mb-6">"Sensitive skin, rosacea-prone — I'm always cautious. This formula calmed my redness from day one. The texture is silky, never sticky. I'm on my third bottle."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Elena R." class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <div class="font-sans text-sm font-medium text-text-primary">Elena R.</div>
+            <div class="font-sans text-xs text-text-light">Verified Purchase · 42</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card flex-shrink-0 bg-white rounded-3xl p-8 shadow-sm border border-warm/20">
+        <div class="flex gap-1 mb-4 testimonial-stars" data-stars="5">
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="font-sans text-sm text-text-primary leading-relaxed mb-6">"As a dermatologist, I'm skeptical of most serums. The clinical data behind this one is solid, and my patients' results confirm it. Genuinely impressed."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Dr. James L." class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <div class="font-sans text-sm font-medium text-text-primary">Dr. James L.</div>
+            <div class="font-sans text-xs text-text-light">Board-Certified Dermatologist</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card flex-shrink-0 bg-white rounded-3xl p-8 shadow-sm border border-warm/20">
+        <div class="flex gap-1 mb-4 testimonial-stars" data-stars="5">
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="font-sans text-sm text-text-primary leading-relaxed mb-6">"My fine lines have visibly softened. Friends keep asking what I've changed in my routine. It's just this one product. Worth every penny."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face" alt="Michelle K." class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <div class="font-sans text-sm font-medium text-text-primary">Michelle K.</div>
+            <div class="font-sans text-xs text-text-light">Verified Purchase · 55</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card flex-shrink-0 bg-white rounded-3xl p-8 shadow-sm border border-warm/20">
+        <div class="flex gap-1 mb-4 testimonial-stars" data-stars="5">
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="font-sans text-sm text-text-primary leading-relaxed mb-6">"Minimalist, effective, luxurious. It's rare that a product lives up to its marketing. This one does, and then some. My skin hasn't looked this good in a decade."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face" alt="Aisha T." class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <div class="font-sans text-sm font-medium text-text-primary">Aisha T.</div>
+            <div class="font-sans text-xs text-text-light">Verified Purchase · 31</div>
+          </div>
+        </div>
+      </div>
+      <!-- Duplicate for loop -->
+      <div class="testimonial-card flex-shrink-0 bg-white rounded-3xl p-8 shadow-sm border border-warm/20">
+        <div class="flex gap-1 mb-4 testimonial-stars" data-stars="5">
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="font-sans text-sm text-text-primary leading-relaxed mb-6">"I've tried everything for my hyperpigmentation. This serum is the first product that actually delivered visible brightening in under two weeks. My dermatologist was impressed."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Sarah M." class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <div class="font-sans text-sm font-medium text-text-primary">Sarah M.</div>
+            <div class="font-sans text-xs text-text-light">Verified Purchase · 38</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card flex-shrink-0 bg-white rounded-3xl p-8 shadow-sm border border-warm/20">
+        <div class="flex gap-1 mb-4 testimonial-stars" data-stars="5">
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 text-gold star-twinkle" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="font-sans text-sm text-text-primary leading-relaxed mb-6">"Sensitive skin, rosacea-prone — I'm always cautious. This formula calmed my redness from day one. The texture is silky, never sticky. I'm on my third bottle."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Elena R." class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <div class="font-sans text-sm font-medium text-text-primary">Elena R.</div>
+            <div class="font-sans text-xs text-text-light">Verified Purchase · 42</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. FAQ ============ -->
+<section id="faq" class="py-24 lg:py-32 bg-white">
+  <div class="max-w-3xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold mb-4">Common Questions</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-text-primary">Frequently Asked</h2>
+    </div>
+    <div class="space-y-4">
+      <!-- FAQ 1 -->
+      <div class="faq-item border border-warm/40 rounded-2xl overflow-hidden reveal">
+        <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+          <span class="font-sans text-base font-medium text-text-primary pr-4">Is this suitable for sensitive skin?</span>
+          <svg class="faq-icon w-5 h-5 text-text-light flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+        </button>
+        <div class="faq-content px-6 pb-6">
+          <p class="font-sans text-sm text-text-secondary leading-relaxed">Yes, the formula is fragrance-free, hypoallergenic, and dermatologist-tested. It has been clinically validated on sensitive skin types including those with rosacea and eczema.</p>
+        </div>
+      </div>
+      <!-- FAQ 2 -->
+      <div class="faq-item border border-warm/40 rounded-2xl overflow-hidden reveal" style="transition-delay: 0.1s;">
+        <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+          <span class="font-sans text-base font-medium text-text-primary pr-4">How soon will I see results?</span>
+          <svg class="faq-icon w-5 h-5 text-text-light flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+        </button>
+        <div class="faq-content px-6 pb-6">
+          <p class="font-sans text-sm text-text-secondary leading-relaxed">Most users notice a visible glow within 7–14 days of consistent use. Significant improvement in texture, tone, and fine lines is typically observed after 4–8 weeks.</p>
+        </div>
+      </div>
+      <!-- FAQ 3 -->
+      <div class="faq-item border border-warm/40 rounded-2xl overflow-hidden reveal" style="transition-delay: 0.2s;">
+        <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+          <span class="font-sans text-base font-medium text-text-primary pr-4">What's your return policy?</span>
+          <svg class="faq-icon w-5 h-5 text-text-light flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+        </button>
+        <div class="faq-content px-6 pb-6">
+          <p class="font-sans text-sm text-text-secondary leading-relaxed">We offer a 30-day money-back guarantee, no questions asked. If you're not satisfied with the results, contact our support team for a full refund.</p>
+        </div>
+      </div>
+      <!-- FAQ 4 -->
+      <div class="faq-item border border-warm/40 rounded-2xl overflow-hidden reveal" style="transition-delay: 0.3s;">
+        <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+          <span class="font-sans text-base font-medium text-text-primary pr-4">Can I use it with other skincare products?</span>
+          <svg class="faq-icon w-5 h-5 text-text-light flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+        </button>
+        <div class="faq-content px-6 pb-6">
+          <p class="font-sans text-sm text-text-secondary leading-relaxed">Absolutely. Our serum is formulated to layer seamlessly with cleansers, moisturizers, and SPF. We recommend applying it before heavier creams for optimal absorption.</p>
+        </div>
+      </div>
+      <!-- FAQ 5 -->
+      <div class="faq-item border border-warm/40 rounded-2xl overflow-hidden reveal" style="transition-delay: 0.4s;">
+        <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+          <span class="font-sans text-base font-medium text-text-primary pr-4">How long does one bottle last?</span>
+          <svg class="faq-icon w-5 h-5 text-text-light flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+        </button>
+        <div class="faq-content px-6 pb-6">
+          <p class="font-sans text-sm text-text-secondary leading-relaxed">One 30ml bottle lasts approximately 8–10 weeks with daily use. The precision micro-pump ensures you use exactly the right amount each time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. CLOSING CTA ============ -->
+<section id="cta" class="py-32 lg:py-40 relative overflow-hidden ambient-bg">
+  <div class="absolute inset-0 bg-gradient-to-b from-cream/50 via-transparent to-cream/50"></div>
+  <div class="relative max-w-4xl mx-auto px-6 lg:px-12 text-center">
+    <div class="reveal-scale mb-12">
+      <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&h=600&fit=crop&crop=center" alt="AURA Radiance Serum hero shot" class="w-48 md:w-56 mx-auto rounded-3xl shadow-2xl">
+    </div>
+    <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-text-primary mb-6 reveal">
+      Begin Your<br><em class="text-gold">Radiant Skin Journey</em><br>Today
+    </h2>
+    <p class="font-sans text-text-secondary text-lg mb-10 max-w-lg mx-auto reveal">
+      Clinically tested. Dermatologist approved. Loved by thousands.
+    </p>
+    <div class="reveal">
+      <a href="/product/radiance-serum" class="inline-flex items-center justify-center px-10 py-5 bg-charcoal text-cream rounded-full font-sans text-base font-medium hover:bg-gold transition-all duration-300 cta-pulse">
+        Shop Now — $89
+        <svg class="w-4 h-4 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+    <!-- Guarantee badge -->
+    <div class="mt-8 flex items-center justify-center gap-6 reveal">
+      <div class="flex items-center gap-2 text-text-light">
+        <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        <span class="font-sans text-sm">30-Day Money-Back Guarantee</span>
+      </div>
+      <div class="flex items-center gap-2 text-text-light">
+        <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/><path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-2-2A1 1 0 0015 7h-1z"/></svg>
+        <span class="font-sans text-sm">Free Shipping Over $50</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="py-12 bg-charcoal text-white/60">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid md:grid-cols-4 gap-8 mb-12">
+      <div>
+        <h3 class="font-serif text-2xl text-white mb-4">AURA</h3>
+        <p class="font-sans text-sm leading-relaxed">Clean science skincare. Clinical efficacy meets botanical luxury.</p>
+      </div>
+      <div>
+        <h4 class="font-sans text-xs tracking-[0.2em] uppercase text-white/40 mb-4">Shop</h4>
+        <ul class="space-y-2 font-sans text-sm">
+          <li><a href="#" class="hover:text-gold transition-colors">Radiance Serum</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Hydra Cream</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Eye Complex</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Sets & Kits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-sans text-xs tracking-[0.2em] uppercase text-white/40 mb-4">Learn</h4>
+        <ul class="space-y-2 font-sans text-sm">
+          <li><a href="#" class="hover:text-gold transition-colors">Our Science</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Ingredients</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Clinical Studies</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Journal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-sans text-xs tracking-[0.2em] uppercase text-white/40 mb-4">Support</h4>
+        <ul class="space-y-2 font-sans text-sm">
+          <li><a href="#" class="hover:text-gold transition-colors">Contact Us</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Shipping & Returns</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-sans text-xs text-white/30">© 2024 AURA Skincare. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="#" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold/30 transition-colors" aria-label="Instagram">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="#" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold/30 transition-colors" aria-label="Twitter">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+        </a>
+        <a href="#" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold/30 transition-colors" aria-label="TikTok">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============ GSAP SCROLL ANIMATIONS ============
+gsap.registerPlugin(ScrollTrigger);
+
+// ============ LENIS SMOOTH SCROLL ============
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let lenis;
+if (!prefersReducedMotion && typeof Lenis !== 'undefined') {
+  try {
+    lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  } catch (e) {
+    console.warn('Lenis smooth scroll unavailable, using native scroll');
+  }
+}
+
+// Hero animations
+document.addEventListener('DOMContentLoaded', () => {
+  // Hero copy entrance
+  gsap.fromTo('#heroLabel', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.3, ease: 'power3.out' });
+  gsap.fromTo('#heroHeading', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, delay: 0.5, ease: 'power3.out' });
+  gsap.fromTo('#heroSub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.8, ease: 'power3.out' });
+  gsap.fromTo('#heroCta', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 1, ease: 'power3.out' });
+
+  // Counter animation for badge
+  setTimeout(() => {
+    animateCounter('counter97', 97, 1500);
+  }, 1800);
+
+  // Scroll reveals
+  const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  revealElements.forEach(el => {
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 85%',
+      onEnter: () => el.classList.add('active'),
+      once: true,
+    });
+  });
+
+  // Lazy image loading
+  const lazyImages = document.querySelectorAll('.lazy-img');
+  const imageObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        if (img.dataset.src) {
+          img.src = img.dataset.src;
+          img.removeAttribute('data-src');
+          img.addEventListener('load', () => img.classList.add('loaded'));
+          img.addEventListener('error', () => img.classList.add('loaded'));
+        }
+        imageObserver.unobserve(img);
+      }
+    });
+  }, { rootMargin: '200px' });
+  lazyImages.forEach(img => imageObserver.observe(img));
+
+  // Animated counters in Before/After section
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counters = entry.target.querySelectorAll('.counter');
+        counters.forEach(c => {
+          const target = parseInt(c.dataset.target);
+          animateCounter(c.id || c, target, 2000);
+        });
+        // Animate bars
+        const bars = entry.target.querySelectorAll('.counter-bar');
+        bars.forEach(bar => {
+          const width = bar.dataset.width;
+          setTimeout(() => { bar.style.width = width + '%'; }, 500);
+        });
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const baSection = document.getElementById('results');
+  if (baSection) counterObserver.observe(baSection);
+
+  // Timeline line animation
+  const timelineSection = document.getElementById('ingredients');
+  if (timelineSection) {
+    ScrollTrigger.create({
+      trigger: timelineSection,
+      start: 'top 50%',
+      end: 'bottom 50%',
+      onUpdate: (self) => {
+        const line = document.getElementById('timelineSvg');
+        if (line) {
+          const progress = self.progress;
+          line.style.strokeDashoffset = 1000 - (progress * 1000);
+        }
+      }
+    });
+  }
+
+  // Testimonial stars animation
+  const testimonialsSection = document.querySelector('.testimonials-track');
+  if (testimonialsSection) {
+    ScrollTrigger.create({
+      trigger: testimonialsSection,
+      start: 'top 80%',
+      onEnter: () => {
+        const stars = testimonialsSection.querySelectorAll('.star-twinkle');
+        stars.forEach((star, i) => {
+          setTimeout(() => star.classList.add('active'), i * 80);
+        });
+      },
+      once: true,
+    });
+  }
+});
+
+// ============ COUNTER ANIMATION ============
+function animateCounter(elementOrId, target, duration) {
+  let el;
+  if (typeof elementOrId === 'string') {
+    el = document.getElementById(elementOrId);
+  } else {
+    el = elementOrId;
+  }
+  if (!el) return;
+
+  const start = 0;
+  const startTime = performance.now();
+
+  function update(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(start + (target - start) * eased);
+    el.textContent = current;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// ============ HERO PARALLAX TILT ============
+if (!prefersReducedMotion) {
+  const heroProduct = document.getElementById('heroProduct');
+  const hero = document.getElementById('hero');
+  if (heroProduct && hero) {
+    hero.addEventListener('mousemove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      heroProduct.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+    });
+    hero.addEventListener('mouseleave', () => {
+      heroProduct.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg)';
+      heroProduct.style.transition = 'transform 0.5s ease-out';
+      setTimeout(() => { heroProduct.style.transition = ''; }, 500);
+    });
+  }
+}
+
+// ============ DETAIL EXPLORER ============
+(() => {
+  const images = [
+    'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop&crop=center',
+    'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&h=600&fit=crop&crop=center',
+    'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&h=600&fit=crop&crop=center',
+  ];
+  const img = document.getElementById('detailImage');
+  if (!img) return;
+  window.showDetail = function(i) {
+    img.style.opacity = '0';
+    setTimeout(() => { img.src = images[i]; img.style.opacity = '1'; }, 200);
+    document.querySelectorAll('.detail-dot').forEach((d, j) => {
+      d.classList.toggle('bg-gold', j === i);
+      d.classList.toggle('bg-warm', j !== i);
+    });
+    for (let k = 0; k < 3; k++) {
+      const bar = document.getElementById('detailProgress' + k);
+      if (bar) bar.style.width = k === i ? '100%' : '0%';
+    }
+  };
+})();
+
+// ============ BEFORE & AFTER SLIDER ============
+(() => {
+  const slider = document.getElementById('baSlider');
+  const beforeClip = document.getElementById('baBeforeClip');
+  const line = document.getElementById('baLine');
+  const handle = document.getElementById('baHandle');
+  if (!slider || !beforeClip) return;
+
+  let isDragging = false;
+
+  function updatePosition(clientX) {
+    const rect = slider.getBoundingClientRect();
+    let percent = ((clientX - rect.left) / rect.width) * 100;
+    percent = Math.max(2, Math.min(98, percent));
+    beforeClip.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+    if (line) line.style.left = percent + '%';
+    if (handle) handle.style.left = percent + '%';
+  }
+
+  slider.addEventListener('mousedown', (e) => { isDragging = true; updatePosition(e.clientX); e.preventDefault(); });
+  window.addEventListener('mousemove', (e) => { if (isDragging) updatePosition(e.clientX); });
+  window.addEventListener('mouseup', () => isDragging = false);
+
+  slider.addEventListener('touchstart', (e) => { isDragging = true; updatePosition(e.touches[0].clientX); }, { passive: true });
+  window.addEventListener('touchmove', (e) => { if (isDragging) updatePosition(e.touches[0].clientX); }, { passive: true });
+  window.addEventListener('touchend', () => isDragging = false);
+})();
+
+// ============ FAQ ACCORDION ============
+function toggleFaq(button) {
+  const item = button.closest('.faq-item');
+  const content = item.querySelector('.faq-content');
+  const icon = item.querySelector('.faq-icon');
+  const isOpen = content.classList.contains('open');
+
+  // Close all
+  document.querySelectorAll('.faq-content.open').forEach(c => c.classList.remove('open'));
+  document.querySelectorAll('.faq-icon.open').forEach(i => i.classList.remove('open'));
+
+  if (!isOpen) {
+    content.classList.add('open');
+    icon.classList.add('open');
+  }
+}
+
+// ============ MOBILE MENU ============
+document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('hidden');
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('#mobileMenu a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('mobileMenu')?.classList.add('hidden');
+  });
+});
+
+// Cart count from localStorage
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem('aura-cart') || '[]');
+  const el = document.getElementById('cartCount');
+  if (el) el.textContent = cart.reduce((s, i) => s + i.quantity, 0);
+}
+updateCartCount();
+</script>
+</body>
+</html>

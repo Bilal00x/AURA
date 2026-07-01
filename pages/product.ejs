@@ -1,0 +1,218 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= product.name %> — AURA Premium Skincare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FAF7F2', 'cream-dark': '#F0EBE3', warm: '#E8E0D4',
+        gold: '#C9A96E', 'gold-light': '#D4B87A', 'gold-dark': '#B8944F',
+        sage: '#8FA68A', rose: '#C4917B', charcoal: '#2C2C2C',
+        'text-primary': '#1A1A1A', 'text-secondary': '#5A5A5A', 'text-light': '#8A8A8A',
+      },
+      fontFamily: { serif: ['Playfair Display', 'Georgia', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
+    }
+  }
+}
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #FAF7F2; color: #1A1A1A; -webkit-font-smoothing: antialiased; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FAF7F2; }
+  ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 3px; }
+  .thumb-img { transition: all 0.3s ease; cursor: pointer; }
+  .thumb-img:hover, .thumb-img.active { border-color: #C9A96E; opacity: 1; }
+</style>
+</head>
+<body>
+<nav class="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-md border-b border-warm/30">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex items-center justify-between">
+    <a href="/" class="font-serif text-2xl tracking-wide text-text-primary">AURA</a>
+    <div class="hidden md:flex items-center gap-8 font-sans text-sm text-text-secondary">
+      <a href="/shop" class="hover:text-gold transition-colors">Shop</a>
+      <a href="/quiz" class="hover:text-gold transition-colors">Skin Quiz</a>
+      <a href="/subscription" class="hover:text-gold transition-colors">Subscribe</a>
+      <a href="/reviews" class="hover:text-gold transition-colors">Reviews</a>
+      <a href="/cart" class="relative hover:text-gold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span class="absolute -top-2 -right-2 w-4 h-4 bg-gold text-white text-[10px] rounded-full flex items-center justify-center font-medium" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="pt-28 pb-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <a href="/shop" class="inline-flex items-center gap-2 font-sans text-sm text-text-light hover:text-gold transition-colors mb-8">&larr; Back to Shop</a>
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+      <div>
+        <div class="relative rounded-3xl overflow-hidden bg-cream mb-4 aspect-square">
+          <img id="mainImage" src="<%= product.images[0] %>" alt="<%= product.name %>" class="w-full h-full object-cover">
+          <% if (product.compareAt) { %>
+          <div class="absolute top-6 left-6 bg-rose/90 text-white px-4 py-1.5 rounded-full text-sm font-sans font-medium">Save $<%= product.compareAt - product.price %></div>
+          <% } %>
+        </div>
+        <div class="flex gap-3">
+          <% product.images.forEach((img, i) => { %>
+          <button class="thumb-img w-20 h-20 rounded-xl overflow-hidden border-2 <%= i === 0 ? 'border-gold active' : 'border-transparent' %> opacity-<%= i === 0 ? '100' : '60' %>" onclick="switchImage('<%= img %>', this)">
+            <img src="<%= img %>" alt="" class="w-full h-full object-cover">
+          </button>
+          <% }) %>
+        </div>
+      </div>
+      <div class="pt-4 lg:pt-8">
+        <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold mb-3"><%= product.category %></p>
+        <h1 class="font-serif text-4xl md:text-5xl text-text-primary mb-3"><%= product.name %></h1>
+        <p class="font-sans text-lg text-text-secondary mb-6"><%= product.tagline %></p>
+        <div class="flex items-center gap-4 mb-8">
+          <div class="flex items-center gap-1">
+            <% for(let i = 0; i < 5; i++) { %>
+            <svg class="w-5 h-5 <%= i < Math.floor(product.rating) ? 'text-gold' : 'text-warm' %>" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <% } %>
+          </div>
+          <span class="font-sans text-sm text-text-light"><%= product.rating %> (<%= product.reviewCount %> reviews)</span>
+        </div>
+        <div class="flex items-end gap-3 mb-8">
+          <span class="font-serif text-5xl text-text-primary">$<%= product.price %></span>
+          <% if (product.compareAt) { %>
+          <span class="font-sans text-lg text-text-light line-through mb-1">$<%= product.compareAt %></span>
+          <% } %>
+          <span class="font-sans text-xs text-sage mb-2 ml-2">+ Free Shipping over $50</span>
+        </div>
+        <p class="font-sans text-sm text-text-secondary leading-relaxed mb-8"><%= product.description %></p>
+        <p class="font-sans text-xs text-text-light mb-2"><span class="font-medium text-text-primary">Size:</span> <%= product.size %></p>
+
+        <div class="flex items-center gap-4 mb-6">
+          <div class="flex items-center border border-warm/40 rounded-full">
+            <button class="w-12 h-12 flex items-center justify-center font-sans text-lg hover:text-gold transition-colors" onclick="updateQty(-1)">−</button>
+            <span class="w-12 text-center font-sans text-base font-medium" id="qty">1</span>
+            <button class="w-12 h-12 flex items-center justify-center font-sans text-lg hover:text-gold transition-colors" onclick="updateQty(1)">+</button>
+          </div>
+          <button id="addToCartBtn" class="flex-1 px-8 py-4 bg-charcoal text-cream rounded-full font-sans text-sm font-medium hover:bg-gold transition-all duration-300" onclick="addToCart('<%= product.id %>', '<%= product.name %>', <%= product.price %>, '<%= product.images[0] %>')">
+            Add to Cart — $<%= product.price %>
+          </button>
+        </div>
+
+        <% if (product.isSubscription) { %>
+        <div class="bg-cream rounded-2xl p-6 border border-warm/30 mb-6">
+          <label class="flex items-start gap-4 cursor-pointer">
+            <input type="checkbox" id="subToggle" class="mt-1 w-4 h-4 accent-gold" onchange="toggleSubscription()">
+            <div>
+              <span class="font-sans text-sm font-medium text-text-primary">Subscribe & Save 15%</span>
+              <p class="font-sans text-xs text-text-light mt-1">Get this product automatically every 30 days for <strong class="text-gold">$<%= product.subscriptionPrice %>/month</strong>. Cancel anytime.</p>
+            </div>
+          </label>
+        </div>
+        <% } %>
+
+        <div class="flex items-center gap-6 text-text-light mb-8">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            <span class="font-sans text-xs">30-Day Guarantee</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/><path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-2-2A1 1 0 0015 7h-1z"/></svg>
+            <span class="font-sans text-xs">Free Shipping $50+</span>
+          </div>
+        </div>
+
+        <div class="border-t border-warm/30 pt-6">
+          <h3 class="font-serif text-lg text-text-primary mb-3">Key Ingredients</h3>
+          <p class="font-sans text-sm text-text-secondary"><%= product.ingredients %></p>
+        </div>
+        <div class="border-t border-warm/30 pt-6 mt-4">
+          <h3 class="font-serif text-lg text-text-primary mb-3">How to Use</h3>
+          <p class="font-sans text-sm text-text-secondary"><%= product.howToUse %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-24 border-t border-warm/30 pt-16">
+      <h2 class="font-serif text-3xl text-text-primary mb-10 text-center">Customer Reviews</h2>
+      <div class="max-w-3xl mx-auto space-y-6">
+        <% reviews.forEach(review => { %>
+        <div class="bg-white rounded-2xl p-6 border border-warm/20">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <img src="<%= review.avatar %>" alt="" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div class="font-sans text-sm font-medium text-text-primary"><%= review.author %></div>
+                <div class="font-sans text-xs text-text-light"><%= review.date %></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-0.5">
+              <% for(let i = 0; i < 5; i++) { %>
+              <svg class="w-4 h-4 <%= i < review.rating ? 'text-gold' : 'text-warm' %>" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <% } %>
+              <% if (review.verified) { %>
+              <span class="ml-2 text-[10px] text-sage font-sans font-medium">Verified</span>
+              <% } %>
+            </div>
+          </div>
+          <h4 class="font-sans text-sm font-medium text-text-primary mb-2"><%= review.title %></h4>
+          <p class="font-sans text-sm text-text-secondary leading-relaxed"><%= review.text %></p>
+          <% if (review.image) { %>
+          <img src="<%= review.image %>" alt="" class="mt-4 rounded-xl w-full max-w-sm object-cover" loading="lazy">
+          <% } %>
+          <button class="mt-3 font-sans text-xs text-text-light hover:text-gold transition-colors" onclick="helpful('<%= review.id %>')">Helpful (<span id="helpful-<%= review.id %>"><%= review.helpful %></span>)</button>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem('aura-cart') || '[]');
+  document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.quantity, 0);
+}
+updateCartCount();
+
+let qty = 1;
+function updateQty(delta) {
+  qty = Math.max(1, qty + delta);
+  document.getElementById('qty').textContent = qty;
+}
+function addToCart(id, name, price, image) {
+  const sub = document.getElementById('subToggle');
+  const isSub = sub ? sub.checked : false;
+  const subPrice = <%= product.subscriptionPrice || 'null' %>;
+  const finalPrice = isSub && subPrice ? subPrice : price;
+  const cart = JSON.parse(localStorage.getItem('aura-cart') || '[]');
+  const existing = cart.find(i => i.productId === id && i.isSubscription === isSub);
+  if (existing) { existing.quantity += qty; }
+  else { cart.push({ productId: id, name, price: finalPrice, image, quantity: qty, isSubscription: isSub }); }
+  localStorage.setItem('aura-cart', JSON.stringify(cart));
+  updateCartCount();
+  alert(`Added ${qty} × ${name} to cart!`);
+}
+function switchImage(src, btn) {
+  document.getElementById('mainImage').src = src;
+  document.querySelectorAll('.thumb-img').forEach(t => { t.classList.remove('active', 'border-gold'); t.style.opacity = '0.6'; });
+  btn.classList.add('active', 'border-gold');
+  btn.style.opacity = '1';
+}
+function toggleSubscription() {
+  const sub = document.getElementById('subToggle');
+  const isSub = sub ? sub.checked : false;
+  const btn = document.getElementById('addToCartBtn');
+  const price = isSub ? <%= product.subscriptionPrice || product.price %> : <%= product.price %>;
+  btn.innerHTML = `Add to Cart — $${price}`;
+}
+async function helpful(id) {
+  const res = await fetch('/api/reviews/' + id + '/helpful', { method: 'POST' });
+  if (res.ok) {
+    const review = await res.json();
+    document.getElementById('helpful-' + id).textContent = review.helpful;
+  }
+}
+</script>
+</body>
+</html>

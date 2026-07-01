@@ -1,0 +1,221 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — AURA Premium Skincare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FAF7F2', 'cream-dark': '#F0EBE3', warm: '#E8E0D4',
+        gold: '#C9A96E', 'gold-light': '#D4B87A', 'gold-dark': '#B8944F',
+        sage: '#8FA68A', rose: '#C4917B', charcoal: '#2C2C2C',
+        'text-primary': '#1A1A1A', 'text-secondary': '#5A5A5A', 'text-light': '#8A8A8A',
+      },
+      fontFamily: { serif: ['Playfair Display', 'Georgia', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
+    }
+  }
+}
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #FAF7F2; color: #1A1A1A; -webkit-font-smoothing: antialiased; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FAF7F2; }
+  ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 3px; }
+  .form-input { width: 100%; padding: 12px 16px; border: 1px solid #E8E0D4; border-radius: 12px; font-size: 14px; background: white; outline: none; transition: border-color 0.2s; font-family: 'Inter', sans-serif; }
+  .form-input:focus { border-color: #C9A96E; }
+  label { font-size: 13px; font-weight: 500; color: #1A1A1A; margin-bottom: 4px; display: block; font-family: 'Inter', sans-serif; }
+</style>
+</head>
+<body>
+<nav class="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-md border-b border-warm/30">
+  <div class="max-w-4xl mx-auto px-6 lg:px-12 py-4 flex items-center justify-between">
+    <a href="/" class="font-serif text-2xl tracking-wide text-text-primary">AURA</a>
+    <span class="font-sans text-xs tracking-[0.2em] uppercase text-text-light">Checkout</span>
+  </div>
+</nav>
+
+<section class="pt-28 pb-24">
+  <div class="max-w-4xl mx-auto px-6 lg:px-12 grid lg:grid-cols-5 gap-12">
+    <div class="lg:col-span-3">
+      <h2 class="font-serif text-2xl text-text-primary mb-8">Shipping Information</h2>
+      <form id="checkoutForm" class="space-y-5">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label>First Name</label>
+            <input type="text" class="form-input" id="firstName" required placeholder="Sarah">
+          </div>
+          <div>
+            <label>Last Name</label>
+            <input type="text" class="form-input" id="lastName" required placeholder="M.">
+          </div>
+        </div>
+        <div>
+          <label>Email</label>
+          <input type="email" class="form-input" id="email" required placeholder="sarah@example.com">
+        </div>
+        <div>
+          <label>Address</label>
+          <input type="text" class="form-input" id="address" required placeholder="123 Beauty Lane">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label>City</label>
+            <input type="text" class="form-input" id="city" required placeholder="New York">
+          </div>
+          <div>
+            <label>ZIP Code</label>
+            <input type="text" class="form-input" id="zip" required placeholder="10001">
+          </div>
+        </div>
+
+        <div class="bg-cream rounded-2xl p-6 border border-warm/30 mt-8">
+          <h3 class="font-sans text-sm font-medium text-text-primary mb-4">Payment</h3>
+          <div id="cardElement" class="form-input py-4"></div>
+          <p class="font-sans text-xs text-text-light mt-2">Your payment is processed securely via Stripe.</p>
+        </div>
+
+        <p id="errorMsg" class="font-sans text-sm text-rose hidden"></p>
+
+        <button type="submit" id="payBtn" class="w-full px-8 py-4 bg-charcoal text-cream rounded-full font-sans text-sm font-medium hover:bg-gold transition-all duration-300 flex items-center justify-center gap-2">
+          <span id="payBtnText">Place Order</span>
+          <span id="payBtnTotal" class="font-medium"></span>
+        </button>
+
+        <p class="font-sans text-xs text-text-light text-center">By placing your order, you agree to our Terms of Service and Privacy Policy.</p>
+      </form>
+    </div>
+
+    <div class="lg:col-span-2">
+      <div class="bg-white rounded-3xl p-6 border border-warm/20 sticky top-28">
+        <h3 class="font-sans text-sm font-medium text-text-primary mb-6">Order Summary</h3>
+        <div id="orderItems" class="space-y-4 mb-6"></div>
+        <div class="border-t border-warm/30 pt-4 space-y-2">
+          <div class="flex justify-between font-sans text-sm">
+            <span class="text-text-secondary">Subtotal</span>
+            <span class="text-text-primary" id="coSubtotal">$0.00</span>
+          </div>
+          <div class="flex justify-between font-sans text-sm">
+            <span class="text-text-secondary">Shipping</span>
+            <span class="text-text-primary" id="coShipping">$0.00</span>
+          </div>
+          <div class="border-t border-warm/30 pt-2 flex justify-between font-sans text-base">
+            <span class="font-medium text-text-primary">Total</span>
+            <span class="font-serif text-xl text-text-primary" id="coTotal">$0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+let stripe, card, clientSecret, paymentMode = 'demo';
+let cartTotal = 0;
+
+async function initCheckout() {
+  const cart = JSON.parse(localStorage.getItem('aura-cart') || '[]');
+  if (!cart.length) { window.location.href = '/cart'; return; }
+
+  const res = await fetch('/api/cart/calculate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items: cart })
+  });
+  const data = await res.json();
+  cartTotal = data.total;
+
+  document.getElementById('coSubtotal').textContent = '$' + data.subtotal.toFixed(2);
+  document.getElementById('coShipping').textContent = data.shipping === 0 ? 'Free' : '$' + data.shipping.toFixed(2);
+  document.getElementById('coTotal').textContent = '$' + data.total.toFixed(2);
+  document.getElementById('payBtnTotal').textContent = '— $' + data.total.toFixed(2);
+
+  document.getElementById('orderItems').innerHTML = data.items.map(item => `
+    <div class="flex items-center gap-3">
+      <img src="${item.product.images[0]}" alt="" class="w-12 h-12 rounded-lg object-cover flex-shrink-0">
+      <div class="flex-1 min-w-0">
+        <div class="font-sans text-sm text-text-primary">${item.name} × ${item.quantity}</div>
+        <div class="font-sans text-xs text-text-light">${item.isSubscription ? 'Subscription' : 'One-time'}</div>
+      </div>
+      <div class="font-sans text-sm text-text-primary font-medium">$${item.lineTotal.toFixed(2)}</div>
+    </div>
+  `).join('');
+
+  const payRes = await fetch('/api/create-payment-intent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ amount: data.total })
+  });
+  const payData = await payRes.json();
+  clientSecret = payData.clientSecret;
+  paymentMode = payData.mode || 'demo';
+
+  if (paymentMode === 'live' && window.Stripe) {
+    stripe = Stripe('pk_test_placeholder');
+    const elements = stripe.elements({ clientSecret });
+    card = elements.create('card', { style: { base: { fontSize: '14px', fontFamily: 'Inter, sans-serif', color: '#1A1A1A', '::placeholder': { color: '#8A8A8A' } } } });
+    card.mount('#cardElement');
+  } else {
+    document.getElementById('cardElement').innerHTML = '<p class="font-sans text-xs text-text-light">Demo mode — no real payment will be processed.</p>';
+  }
+}
+
+document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('payBtn');
+  const btnText = document.getElementById('payBtnText');
+  const errorEl = document.getElementById('errorMsg');
+  errorEl.classList.add('hidden');
+
+  btn.disabled = true;
+  btnText.textContent = 'Processing...';
+
+  try {
+    let paymentResult = { success: true, id: 'demo_pi_' + Date.now() };
+
+    if (paymentMode === 'live' && stripe && card) {
+      const result = await stripe.confirmCardPayment(clientSecret, {
+        payment_method: { card, billing_details: { name: document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value, email: document.getElementById('email').value } }
+      });
+      if (result.error) { throw new Error(result.error.message); }
+      paymentResult = result.paymentIntent;
+    }
+
+    const orderRes = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        items: JSON.parse(localStorage.getItem('aura-cart') || '[]'),
+        total: cartTotal,
+        shipping: {
+          firstName: document.getElementById('firstName').value,
+          lastName: document.getElementById('lastName').value,
+          email: document.getElementById('email').value,
+          address: document.getElementById('address').value,
+          city: document.getElementById('city').value,
+          zip: document.getElementById('zip').value,
+        },
+        paymentId: paymentResult.id,
+        paymentMode
+      })
+    });
+    const order = await orderRes.json();
+    localStorage.removeItem('aura-cart');
+    window.location.href = '/order-confirmation?orderId=' + order.id + '&email=' + encodeURIComponent(document.getElementById('email').value);
+  } catch (err) {
+    errorEl.textContent = err.message;
+    errorEl.classList.remove('hidden');
+    btn.disabled = false;
+    btnText.textContent = 'Place Order';
+  }
+});
+
+initCheckout();
+</script>
+</body>
+</html>

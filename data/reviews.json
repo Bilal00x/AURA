@@ -1,0 +1,67 @@
+[
+  {
+    "id": "r1",
+    "productId": "radiance-serum",
+    "author": "Sarah M.",
+    "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face",
+    "rating": 5,
+    "title": "Holy grail serum",
+    "text": "I've tried everything for my hyperpigmentation. This serum is the first product that actually delivered visible brightening in under two weeks. My dermatologist was impressed.",
+    "image": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=300&fit=crop",
+    "verified": true,
+    "date": "2026-05-15",
+    "helpful": 47
+  },
+  {
+    "id": "r2",
+    "productId": "radiance-serum",
+    "author": "Elena R.",
+    "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",
+    "rating": 5,
+    "title": "Calmed my rosacea",
+    "text": "Sensitive skin, rosacea-prone — I'm always cautious. This formula calmed my redness from day one. The texture is silky, never sticky. I'm on my third bottle.",
+    "image": null,
+    "verified": true,
+    "date": "2026-04-28",
+    "helpful": 32
+  },
+  {
+    "id": "r3",
+    "productId": "hydra-cream",
+    "author": "Michelle K.",
+    "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face",
+    "rating": 5,
+    "title": "Finally, real hydration",
+    "text": "My fine lines have visibly softened. Friends keep asking what I've changed in my routine. It's just this one product. Worth every penny.",
+    "image": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=300&fit=crop",
+    "verified": true,
+    "date": "2026-06-01",
+    "helpful": 28
+  },
+  {
+    "id": "r4",
+    "productId": "radiance-serum",
+    "author": "Dr. James L.",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+    "rating": 5,
+    "title": "Solid clinical data",
+    "text": "As a dermatologist, I'm skeptical of most serums. The clinical data behind this one is solid, and my patients' results confirm it. Genuinely impressed.",
+    "image": null,
+    "verified": true,
+    "date": "2026-03-12",
+    "helpful": 89
+  },
+  {
+    "id": "r5",
+    "productId": "night-oil",
+    "author": "Aisha T.",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face",
+    "rating": 5,
+    "title": "Woke up glowing",
+    "text": "Minimalist, effective, luxurious. It's rare that a product lives up to its marketing. This one does, and then some. My skin hasn't looked this good in a decade.",
+    "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400&h=300&fit=crop",
+    "verified": true,
+    "date": "2026-05-22",
+    "helpful": 41
+  }
+]
